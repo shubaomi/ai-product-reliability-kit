@@ -12,7 +12,7 @@ Use this skill to make a project safer to operate without rewriting it first. Pr
 ## Workflow
 
 1. Inspect the repository before proposing changes.
-2. If the kit CLI is available, run `node <kit>/cli/src/index.mjs scan <project>` and use the report as evidence.
+2. If the kit CLI is available, run `node <kit>/cli/src/index.mjs scan <project>` and keep the scan findings as repository evidence. A scan can detect a health route or a rollback guide without exercising either one.
 3. Read `references/audit-checklist.md` before auditing.
 4. For implementation work, read `references/implementation-guide.md`.
 5. For existing projects or standard version changes, read `references/migration-guide.md`.
@@ -36,10 +36,10 @@ Use this skill to make a project safer to operate without rewriting it first. Pr
 
 When auditing, report:
 
-1. Current capability level.
+1. Current capability level and supporting evidence for each critical control. Record the file or command, observed result, environment and remaining gap. Distinguish a documented claim, detected implementation, successful local check, and a dated observation from the target environment. Keep production health and rollback unverified when the only evidence is local or documentary.
 2. Missing controls ordered by risk.
 3. Minimal implementation plan.
-4. Verification commands.
+4. Exact local verification commands, working directory, and expected response for any missing check. For a read-only audit use an isolated fixture, inspect scripts before running them, and direct scan output outside the target. If the application can start locally, probe its configured health route on loopback and record the response alongside the test outcome. Record unavailable dependencies and unrun commands explicitly.
 5. Generated or updated docs.
 
 When implementing, include a concise summary of changed files and verification evidence.
